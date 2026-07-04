@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบข้อมูลและบัญชีจัดการที่ดินมรดกครอบครัว</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts (Sarabun & Prompt) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- FontAwesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body {
+font-family: 'Sarabun', sans-serif;
+}
+h1, h2, h3, h4, .font-prompt {
+font-family: 'Prompt', sans-serif;
+}
+.timeline-line {
+background: linear-gradient(to bottom, #3b82f6 0%, #10b981 50%, #f59e0b 100%);
+}
+html {
+scroll-behavior: smooth;
+}
+.step-card {
+transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.step-card.completed {
+border-color: #10b981;
+background-color: #f0fdf4;
+}
+.step-card.completed .check-indicator {
+background-color: #10b981;
+color: white;
+}
+</style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50/20 to-emerald-50/20 min-h-screen py-8 px-4 sm:px-6 lg:px-8 text-slate-800">
+
+<div class="max-w-6xl mx-auto bg-white shadow-2xl rounded-3xl overflow-hidden border border-slate-100">
+
+<!-- Header Banner -->
+<div class="bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-500 text-white p-6 sm:p-10 text-center relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+<span class="bg-white/20 text-white border border-white/30 text-xs font-semibold px-4 py-1.5 rounded-full font-prompt uppercase tracking-wider mb-4 inline-block backdrop-blur-sm">
+<i class="fa-solid fa-map-location-dot mr-1.5 animate-bounce"></i> แผนผัง บัญชี และเครื่องมือติดตามความคืบหน้าคดีมรดก
+</span>
+<h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight font-prompt text-white">
+แผนภาพเส้นเวลาการจัดการที่ดินมรดก
+</h1>
+<p class="text-blue-100 mt-2 text-sm sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
+ติดตามขั้นตอนคดี ตรวจสอบบัญชีรายรับ-รายจ่าย และร่วมกันวางแผนรังวัดแยกแปลงโฉนดแบบมีส่วนร่วม
+</p>
+</div>
+
+<!-- ── SECTION: RECENT PROGRESS PROGRESSION DASHBOARD ── -->
+<div class="p-6 bg-slate-50/80 border-b border-slate-150 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+<!-- Dashboard Left: Process Progression by Phase -->
+<div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+<div class="flex items-center justify-between border-b pb-3 border-slate-100">
+<h3 class="text-sm font-bold text-slate-700 font-prompt flex items-center gap-2">
+<i class="fa-solid fa-chart-line text-indigo-500"></i> สรุปความคืบหน้าการดำเนินงาน (Recently Progression)
+</h3>
+<span id="overall-percent" class="text-xs bg-indigo-100 text-indigo-700 font-bold px-2.5 py-1 rounded-full">0% สำเร็จ</span>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+<!-- Phase 1 Progress Box -->
+<div class="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-1.5">
+<div class="flex justify-between items-center font-bold font-prompt text-slate-600">
+<span>เฟส 1: เริ่มต้นครอบครัว</span>
+<span id="p1-badge">0/2</span>
+</div>
+<div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+<div id="p1-progress" class="bg-blue-500 h-full transition-all duration-300" style="width: 0%"></div>
+</div>
+</div>
+
+<!-- Phase 2 Progress Box -->
+<div class="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-1.5">
+<div class="flex justify-between items-center font-bold font-prompt text-slate-600">
+<span>เฟส 2: กระบวนการชั้นศาล</span>
+<span id="p2-badge">0/4</span>
+</div>
+<div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+<div id="p2-progress" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+</div>
+</div>
+
+<!-- Phase 3 Progress Box -->
+<div class="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-1.5">
+<div class="flex justify-between items-center font-bold font-prompt text-slate-600">
+<span>เฟส 3: ธุรกรรมกรมที่ดิน</span>
+<span id="p3-badge">0/1</span>
+</div>
+<div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+<div id="p3-progress" class="bg-amber-500 h-full transition-all duration-300" style="width: 0%"></div>
+</div>
+</div>
+
+<!-- Phase 4 Progress Box -->
+<div class="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-1.5">
+<div class="flex justify-between items-center font-bold font-prompt text-slate-600">
+<span>เฟส 4: ดำเนินการในอนาคต</span>
+<span id="p4-badge">0/4</span>
+</div>
+<div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+<div id="p4-progress" class="bg-indigo-500 h-full transition-all duration-300" style="width: 0%"></div>
+</div>
+</div>
+</div>
+
+<div class="w-full bg-slate-100 h-3.5 rounded-full overflow-hidden relative shadow-inner">
+<div id="overall-bar" class="bg-gradient-to-r from-blue-500 via-emerald-500 to-indigo-600 h-full transition-all duration-500" style="width: 0%"></div>
+</div>
+</div>
+
+<!-- Dashboard Right: Duration & Dynamic Target Calculation -->
+<div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between space-y-3">
+<div class="border-b pb-2 border-slate-100">
+<h3 class="text-sm font-bold text-slate-700 font-prompt flex items-center gap-2">
+<i class="fa-solid fa-hourglass-half text-amber-500"></i> ระยะเวลาโครงการเทียบตั้งแต่ต้นจนสำเร็จ
+</h3>
+</div>
+
+<div class="space-y-2 text-xs">
+<div class="flex justify-between">
+<span class="text-slate-500">วันเริ่มงานคดี (ขั้นตอนที่ 1):</span>
+<span class="font-bold text-slate-700">อาทิตย์ 5 เม.ย. 2569</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-500">วันเป้าหมายโอนกรรมสิทธิ์:</span>
+<span id="target-transfer-display" class="font-bold text-indigo-600">ยังไม่กำหนด</span>
+</div>
+</div>
+
+<div class="bg-gradient-to-br from-indigo-50 to-blue-50 p-3.5 rounded-xl border border-indigo-100 flex items-center justify-between">
+<div>
+<p class="text-[10px] text-indigo-700 font-bold font-prompt uppercase">ระยะเวลากระบวนการรวม</p>
+<p class="text-xs text-slate-500">ประเมินจากวันโอนกรรมสิทธิ์</p>
+</div>
+<div class="text-right">
+<span id="total-days-calc" class="text-xl font-black text-indigo-700 font-prompt">0 วัน</span>
+</div>
+</div>
+<p class="text-[10px] text-slate-400 italic">💡 ระบบคำนวณวันทำงานอัตโนมัติอ้างอิงจากวันที่ท่านเลือกในจุดโอนกรรมสิทธิ์เฟส 4</p>
+</div>
+
+</div>
+
+<!-- ── SECTION: LIVE ACCOUNTING LEDGER (ระบบบัญชีรายรับ-รายจ่ายส่วนกลาง) ── -->
+<div class="p-6 border-b border-slate-100">
+<div class="flex flex-col lg:flex-row gap-6">
+
+<!-- Left: Interactive Ledger Form & Summary -->
+<div class="lg:w-2/5 bg-white p-5 rounded-2xl border border-slate-150 shadow-sm">
+<div class="flex items-center space-x-2 mb-4">
+<span class="p-1.5 bg-blue-50 text-blue-600 rounded-lg"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+<h3 class="text-base font-bold text-slate-700 font-prompt" id="form-title">บันทึกธุรกรรมกองกลาง</h3>
+</div>
+
+<!-- Ledger Form -->
+<form id="ledger-form" onsubmit="saveTransaction(event)" class="space-y-3.5 text-xs">
+<input type="hidden" id="edit-index" value="-1">
+
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-slate-500 font-bold mb-1">วันที่ดำเนินการ</label>
+<input type="date" id="tx-date" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700">
+</div>
+<div>
+<label class="block text-slate-500 font-bold mb-1">ประเภทรายการ</label>
+<select id="tx-type" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold text-slate-700">
+<option value="expense" class="text-red-600">รายจ่าย (Expense)</option>
+<option value="income" class="text-emerald-600">รายรับ (Income)</option>
+</select>
+</div>
+</div>
+
+<div>
+<label class="block text-slate-500 font-bold mb-1">รายละเอียดรายการ</label>
+<input type="text" id="tx-desc" placeholder="เช่น ค่าจ้างทนายงวดแรก, เงินกองกลางจากบ้านที่ 1" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700">
+</div>
+
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-slate-500 font-bold mb-1">จำนวนเงิน (บาท)</label>
+<input type="number" id="tx-amount" min="0" step="any" placeholder="0.00" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold text-slate-700">
+</div>
+<div>
+<label class="block text-slate-500 font-bold mb-1">ผู้บันทึกข้อมูล</label>
+<input type="text" id="tx-author" placeholder="เช่น อาก้อม, ทนาย" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700">
+</div>
+</div>
+
+<div>
+<label class="block text-slate-500 font-bold mb-1">หลักฐาน/เอกสารอ้างอิง</label>
+<input type="text" id="tx-ref" placeholder="เช่น ใบเสร็จเลขที่ REC-01, สลิปโอนเงิน" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700">
+</div>
+
+<div class="flex gap-2 pt-2">
+<button type="submit" class="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-2.5 rounded-lg hover:from-blue-700 hover:to-indigo-700 transition duration-150 font-prompt shadow-sm">
+<i class="fa-solid fa-floppy-disk mr-1"></i> บันทึกรายการ
+</button>
+<button type="button" id="cancel-edit-btn" onclick="resetForm()" class="hidden bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold px-3 py-2.5 rounded-lg transition duration-150">
+ยกเลิก
+</button>
+</div>
+</form>
+
+<!-- Summary Dashboard -->
+<div class="mt-5 border-t border-slate-100 pt-4 space-y-2 text-xs">
+<div class="flex justify-between items-center p-2 bg-emerald-50 rounded-lg">
+<span class="text-emerald-700 font-semibold font-prompt"><i class="fa-solid fa-square-plus mr-1"></i> รายรับรวม:</span>
+<span id="total-income" class="font-bold text-emerald-700 text-sm">0.00 บาท</span>
+</div>
+<div class="flex justify-between items-center p-2 bg-rose-50 rounded-lg">
+<span class="text-rose-700 font-semibold font-prompt"><i class="fa-solid fa-square-minus mr-1"></i> รายจ่ายรวม:</span>
+<span id="total-expense" class="font-bold text-rose-700 text-sm">0.00 บาท</span>
+</div>
+<div class="flex justify-between items-center p-2.5 bg-blue-50 rounded-lg border border-blue-100">
+<span class="text-blue-700 font-bold font-prompt"><i class="fa-solid fa-scale-balanced mr-1"></i> ยอดคงเหลือในมือ:</span>
+<span id="net-balance" class="font-extrabold text-blue-800 text-base">0.00 บาท</span>
+</div>
+</div>
+</div>
+
+<!-- Right: Interactive Ledger Table & Budget Splitter -->
+<div class="lg:w-3/5 flex flex-col justify-between space-y-4">
+<!-- Split Calculator (Dynamic from real expense) -->
+<div class="bg-white p-4 rounded-2xl border border-slate-150 shadow-sm">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+<div>
+<h4 class="text-xs font-bold text-slate-700 font-prompt flex items-center gap-1.5">
+<i class="fa-solid fa-users-viewfinder text-indigo-500"></i> ยอดเฉลี่ยเรียกเก็บรายครอบครัว
+</h4>
+<p class="text-[10px] text-slate-400">คำนวณหารแบ่งปันตามจำนวนบ้านจริงจากรายจ่ายสะสมจริงกลาง</p>
+</div>
+<div class="flex items-center gap-2 bg-slate-50 p-1 rounded-lg border text-xs">
+<label class="text-[10px] font-bold text-slate-500 font-prompt">หาร (บ้านทายาท):</label>
+<input type="number" id="split-families" value="3" min="1" class="w-10 text-center bg-white border rounded font-bold text-xs p-0.5 focus:outline-none" oninput="calculateSplitValue()">
+</div>
+</div>
+<div class="mt-3 grid grid-cols-2 gap-4 bg-indigo-50/50 p-3 rounded-xl border border-indigo-100 text-center">
+<div>
+<p class="text-[10px] text-indigo-600 font-medium font-prompt">รายจ่ายสะสมจริงในระบบ</p>
+<span id="split-total-expense" class="text-sm font-extrabold text-slate-700">0.00 บาท</span>
+</div>
+<div>
+<p class="text-[10px] text-indigo-600 font-medium font-prompt">แต่ละครอบครัวต้องจ่ายร่วม</p>
+<span id="split-per-family" class="text-sm font-extrabold text-indigo-700">0.00 บาท</span>
+</div>
+</div>
+</div>
+
+<!-- Ledger Table Container -->
+<div class="bg-white rounded-2xl border border-slate-150 shadow-sm flex-1 flex flex-col overflow-hidden min-h-[220px]">
+<div class="bg-slate-50 px-4 py-2.5 border-b flex justify-between items-center">
+<span class="text-xs font-bold text-slate-600 font-prompt"><i class="fa-solid fa-list-check mr-1.5 text-blue-500"></i> รายการเดินบัญชี (Ledger Table)</span>
+<span id="ledger-count" class="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-bold">0 รายการ</span>
+</div>
+
+<div class="overflow-x-auto flex-1 max-h-[250px]">
+<table class="w-full text-xs text-left">
+<thead class="bg-slate-100 text-slate-600 uppercase font-prompt text-[10px] sticky top-0">
+<tr>
+<th class="px-3 py-2">วันที่</th>
+<th class="px-3 py-2">รายการ</th>
+<th class="px-3 py-2 text-right">จำนวนเงิน</th>
+<th class="px-3 py-2">อ้างอิง/ผู้บันทึก</th>
+<th class="px-3 py-2 text-center">จัดการ</th>
+</tr>
+</thead>
+<tbody id="ledger-rows" class="divide-y divide-slate-100">
+<!-- Dynamic Rows Go Here -->
+</tbody>
+</table>
+<div id="no-data" class="text-center py-10 text-slate-400 text-xs flex flex-col items-center justify-center gap-2">
+<i class="fa-solid fa-folder-open text-3xl text-slate-300"></i>
+<span>ยังไม่มีรายการบันทึกบัญชีการเงินส่วนกลาง</span>
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- Filter and Navigation controls -->
+<div class="p-4 bg-slate-50 border-b border-slate-150 flex flex-wrap gap-2 items-center justify-center">
+<span class="text-xs font-bold text-slate-400 font-prompt mr-1"><i class="fa-solid fa-filter"></i> เลือกดูตามเฟส:</span>
+<button onclick="filterTimeline('all')" id="btn-all" class="px-3.5 py-1 text-xs font-semibold rounded-full border border-blue-500 bg-blue-500 text-white transition-all font-prompt">แสดงทั้งหมด</button>
+<button onclick="filterTimeline('phase-1')" id="btn-phase-1" class="px-3.5 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all font-prompt">เฟส 1 (ครอบครัว)</button>
+<button onclick="filterTimeline('phase-2')" id="btn-phase-2" class="px-3.5 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all font-prompt">เฟส 2 (ชั้นศาล)</button>
+<button onclick="filterTimeline('phase-3')" id="btn-phase-3" class="px-3.5 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all font-prompt">เฟส 3 (ที่ดิน)</button>
+<button onclick="filterTimeline('phase-4')" id="btn-phase-4" class="px-3.5 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all font-prompt">เฟส 4 (เฝ้าติดตาม)</button>
+</div>
+
+<!-- ── SECTION: SYSTEM SCHEMATIC (แผนภูมิความสัมพันธ์) ── -->
+<div class="p-6 sm:p-10 border-b border-slate-100 bg-slate-50/10">
+<div class="text-center mb-8">
+<h2 class="text-lg font-bold font-prompt text-slate-700 inline-flex items-center gap-2">
+<i class="fa-solid fa-network-wired text-blue-500"></i> แผนภาพเครือข่ายความสัมพันธ์การดำเนินคดีมรดก
+</h2>
+<p class="text-xs text-slate-500 mt-1">แสดงโครงสร้างผู้จัดการมรดก ศาลพื้นที่ และขั้นตอนส่วนที่ดิน</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-stretch relative">
+<!-- Box 1: เจ้ามรดกต้นทาง -->
+<div class="bg-rose-50/50 p-4 rounded-2xl border border-rose-100 text-center flex flex-col justify-center shadow-sm">
+<span class="text-[10px] font-bold text-rose-500 font-prompt uppercase tracking-wider mb-2">มรดกที่ดินหลัก</span>
+<div class="space-y-2">
+<div class="bg-white p-2 rounded-xl border border-rose-100">
+<p class="text-[10px] text-slate-400">ยายคำภา ภางาม</p>
+<span class="text-xs font-bold text-rose-700 font-prompt">ศาลจังหวัดรัตนบุรี</span>
+</div>
+<div class="bg-white p-2 rounded-xl border border-rose-100">
+<p class="text-[10px] text-slate-400">ลุงปราโมทย์ วิริยะฐานะ</p>
+<span class="text-xs font-bold text-rose-700 font-prompt">ศาลจังหวัดสุรินทร์</span>
+</div>
+</div>
+</div>
+
+<!-- Arrow 1 -->
+<div class="hidden md:flex items-center justify-center text-blue-400">
+<i class="fa-solid fa-chevron-right text-xl animate-pulse"></i>
+</div>
+
+<!-- Box 2: ผู้จัดการมรดก & งบประมาณ -->
+<div class="bg-blue-50/60 p-4 rounded-2xl border border-blue-100 text-center flex flex-col justify-center shadow-sm">
+<span class="text-[10px] font-bold text-blue-500 font-prompt uppercase tracking-wider mb-1">ตัวแทนครอบครัว</span>
+<div class="bg-white p-3 rounded-xl border border-blue-100 shadow-sm">
+<p class="text-[10px] text-slate-400">ผู้จัดการมรดกร่วมกัน</p>
+<h4 class="text-sm font-bold text-blue-800 font-prompt">อาก้อม พิสมัย</h4>
+<p class="text-[10px] text-slate-500 mt-1 border-t pt-1 border-slate-100">ผู้ดำเนินการหลักประสานทนาย</p>
+</div>
+</div>
+
+<!-- Arrow 2 -->
+<div class="hidden md:flex items-center justify-center text-emerald-400">
+<i class="fa-solid fa-chevron-right text-xl animate-pulse"></i>
+</div>
+
+<!-- Box 3: ขั้นตอนปลายทาง -->
+<div class="bg-emerald-50/50 p-4 rounded-2xl border border-emerald-100 text-center flex flex-col justify-center shadow-sm md:col-span-1">
+<span class="text-[10px] font-bold text-emerald-600 font-prompt uppercase tracking-wider mb-2">เป้าหมายสุดท้าย</span>
+<div class="space-y-2">
+<div class="bg-white p-2 rounded-xl border border-emerald-100">
+<p class="text-[10px] text-slate-400">กรมที่ดินพื้นที่</p>
+<span class="text-xs font-bold text-emerald-700 font-prompt">รังวัดออกโฉนดแบ่งแยก</span>
+</div>
+<div class="bg-white p-2 rounded-xl border border-emerald-100">
+<span class="text-xs font-bold text-emerald-700 font-prompt"><i class="fa-solid fa-users"></i> โอนกรรมสิทธิ์ทายาท</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ── SECTION: TIMELINE ── -->
+<div class="p-6 sm:p-10">
+<div class="relative">
+<!-- Vertical Line -->
+<div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 top-2 bottom-2 w-1.5 rounded timeline-line opacity-30"></div>
+
+<!-- PHASE 1 TIMELINE -->
+<div class="phase-section phase-1 relative z-10 text-left md:text-center mb-8">
+<span class="inline-block bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold font-prompt px-4 py-1.5 rounded-full shadow-sm">
+เฟส 1: เริ่มต้นแต่งตั้งและตกลงร่วมจ่ายครอบครัว
+</span>
+</div>
+
+<!-- Step 1: 5 เม.ย. -->
+<div class="phase-section phase-1 relative z-10 flex flex-col md:flex-row items-stretch mb-10 group">
+<div class="flex-1 md:text-right md:pr-10 pl-10 md:pl-0">
+<div id="step-1" class="step-card bg-white p-5 rounded-2xl border-2 border-slate-100 shadow-sm hover:shadow-md">
+<div class="flex items-center justify-between md:flex-row-reverse mb-2">
+<span class="inline-block px-2.5 py-1 bg-blue-50 text-blue-600 rounded-lg text-xs font-bold font-prompt">
+<i class="fa-regular fa-calendar-check mr-1"></i> อาทิตย์ 5 เม.ย. 2569
+</span>
+<button onclick="toggleStep('step-1', 'p1')" class="check-indicator w-6 h-6 rounded-full border-2 border-slate-300 text-slate-400 text-xs flex items-center justify-center font-bold" title="คลิกเพื่อติ๊กสถานะสำเร็จ">
+<i class="fa-solid fa-check"></i>
+</button>
+</div>
+<h3 class="text-base font-bold text-slate-800 font-prompt">ประชุมครอบครัวสรุปมติ</h3>
+<ul class="text-xs text-slate-600 mt-2 space-y-1 text-left md:text-right">
+<li>1) จ้างทนายความจัดการที่ดินมรดก</li>
+<li>2) ร่วมรับผิดชอบค่าใช้จ่ายร่วมกัน ครอบครัวละ 20,000 บาท</li>
+<li class="text-blue-600 font-semibold">3) แต่งตั้งคุณอาก้อม พิสมัย ภูผานิล เป็นผู้จัดการมรดก</li>
+</ul>
+</div>
+</div>
+<div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold text-xs shadow-lg">1</div>
+<div class="flex-1 hidden md:block"></div>
+</div>
+
+<!-- Step 2: 6 เม.ย. -->
+<div class="phase-section phase-1 relative z-10 flex flex-col md:flex-row items-stretch mb-14 group">
+<div class="flex-1 hidden md:block"></div>
+<div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold text-xs shadow-lg">2</div>
+<div class="flex-1 md:pl-10 pl-10">
+<div id="step-2" class="step-card bg-white p-5 rounded-2xl border-2 border-slate-100 shadow-sm hover:shadow-md">
+<div class="flex items-center justify-between mb-2">
+<span class="inline-block px-2.5 py-1 bg-blue-50 text-blue-600 rounded-lg text-xs font-bold font-prompt">
+<i class="fa-regular fa-calendar-check mr-1"></i> จันทร์ 6 เม.ย. 2569
+</span>
+<button onclick="toggleStep('step-2', 'p1')" class="check-indicator w-6 h-6 rounded-full border-2 border-slate-300 text-slate-400 text-xs flex items-center justify-center font-bold">
+<i class="fa-solid fa-check"></i>
+</button>
+</div>
+<h3 class="text-base font-bold text-slate-800 font-prompt">ติดต่อทนายความ & ต่อรอง</h3>
+<p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+เจรจาต่อรองค่าว่าจ้างจาก 100,000 เหลือ 60,000 บาท ทายาทร่วมเตรียมข้อมูลส่งทนายเขียนคำร้องเสนอศาล
+</p>
+</div>
+</div>
+</div>
+
+<!-- PHASE 2 TIMELINE -->
+<div class="phase-section phase-2 relative z-10 text-left md:text-center mb-8">
+<span class="inline-block bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold font-prompt px-4 py-1.5 rounded-full shadow-sm">
+เฟส 2: ยื่นคำร้องศาลพิจารณาตั้งผู้จัดการ (เมษายน - มิถุนายน 2569)
+</span>
+</div>
+
+<!-- Step 3: 10 เม.ย. -->
+<div class="phase-section phase-2 relative z-10 flex flex-col md:flex-row items-stretch mb-10 group">
+<div class="flex-1 md:text-right md:pr-10 pl-10 md:pl-0">
+<div id="step-3" class="step-card bg-white p-5 rounded-2xl border-2 border-slate-100 shadow-sm hover:shadow-md">
+<div class="flex items-center justify-between md:flex-row-reverse mb-2">
+<span class="inline-block px-2.5 py-1 bg-emerald-50 text-emerald-600 rounded-lg text-xs font-bold font-prompt">
+<i class="fa-regular fa-calendar-check mr-1"></i> ศุกร์ 10 เม.ย. 2569
+</span>
+<button onclick="toggleStep('step-3', 'p2')" class="check-indicator w-6 h-6 rounded-full border-2 border-slate-300 text-slate-400 text-xs flex items-center justify-center font-bold">
+<i class="fa-solid fa-check"></i>
+</button>
+</div>
+<h3 class="text-base font-bold text-slate-800 font-prompt">ยื่นเรื่องตั้งผู้จัดการออนไลน์</h3>
+<p class="text-xs text-slate-600 mt-1.5 leading-relaxed font-semibold">
+ทนายดำเนินการออนไลน์: คุณยายคำภา ภางาม (ศาลจังหวัดรัตนบุรี) และคุณลุงปราโมทย์ วิริยะฐานะ (ศาลจังหวัดสุรินทร์) ทายาทร่วมเตรียมหลักฐาน
+</p>
+</div>
+</div>
+<div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-xs shadow-lg">3</div>
+<div class="flex-1 hidden md:block"></div>
+</div>
+
+<!-- Step 4: จันทร์ 4 พ.ค. [UPDATED] -->
+<div class="phase-section phase-2 relative z-10 flex flex-col md:flex-row items-stretch mb-10 group">
+<div class="flex-1 hidden md:block"></div>
+<div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-xs shadow-lg">4</div>
+<div class="flex-1 md:pl-10 pl-10">
+<div id="step-4" class="step-card bg-white p-5 rounded-2xl border-2 border-emerald-300 shadow-sm hover:shadow-md">
+<div class="flex items-center justify-between mb-2">
+<span class="inline-block px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-lg text-xs font-bold font-prompt">
+<i class="fa-regular fa-calendar-check mr-1"></i> จันทร์ 4 พ.ค. 2569
+</span>
+<button onclick="toggleStep('step-4', 'p2')" class="check-indicator w-6 h-6 rounded-full border-2 border-slate-300 text-slate-400 text-xs flex items-center justify-center font-bold">
+<i class="fa-solid fa-check"></i>
+</button>
+</div>
+<h3 class="text-base font-bold text-slate-800 font-prompt">ยื่นเอกสารและหลักฐานไต่สวน</h3>
+<p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+ทนายและผู้จัดการมรดกนำส่งพยานเอกสารและหลักฐานหลักเพื่อขอขึ้นไต่สวนมูลฟ้องต่อศาลทั้งสองจังหวัด
+</p>
+</div>
+</div>
+</div>
+
+<!-- Step 5: 25-26 พ.ค. -->
+<div class="phase-section phase-2 relative z-10 flex flex-col md:flex-row items-stretch mb-10 group">
+<div class="flex-1 md:text-right md:pr-10 pl-10 md:pl-0">
+<div id="step-5" class="step-card bg-white p-5 rounded-2xl border-2 border-slate-100 shadow-sm hover:shadow-md">
+<div class="flex items-center justify-between md:flex-row-reverse mb-2">
+<span class="inline-block px-2.5 py-1 bg-emerald-50 text-emerald-600 rounded-lg text-xs font-bold font-prompt">
+<i class="fa-regular fa-calendar-check mr-1"></i> จ. 25 - อ. 26 พ.ค. 2569
+</span>
+<button onclick="toggleStep('step-5', 'p2')" class="check-indicator w-6 h-6 rounded-full border-2 border-slate-300 text-slate-400 text-xs flex items-center justify-center font-bold">
+<i class="fa-solid fa-check"></i>
+</button>
+</div>
+<h3 class="text-base font-bold text-slate-800 font-prompt">ศาลไต่สวน & มีคำสั่งแต่งตั้ง</h3>
+<p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+ศาลนัดไต่สวนและมีคำสั่งตั้งคุณอาก้อมเป็นผู้จัดการมรดก สตาร์ทระยะเวลารอคอยผู้คัดค้าน 30 วันตามกฎหมาย
+</p>
+</div>
+</div>
+<div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-xs shadow-lg">5</div>
+<div class="flex-1 hidden md:block"></div>
+</div>
+
+<!-- Step 6: 29 มิ.ย. -->
+<div class="phase-section phase-2 relative z-10 flex flex-col md:flex-row items-stretch mb-14 group">
+<div class="flex-1 hidden md:block"></div>
+<div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold text-xs shadow-lg">6</div>
+<div class="flex-1 md:pl-10 pl-10">
+<div id="step-6" class="step-card bg-white p-5 rounded-2xl border-2 border-slate-100 shadow-sm hover:shadow-md">
+<div class="flex items-center justify-between mb-2">
+<span class="inline-block px-2.5 py-1 bg-teal-50 text-teal-700 rounded-lg text-xs font-bold font-prompt">
+<i class="fa-regular fa-calendar-check mr-1"></i> อังคาร 29 มิ.ย. 2569
+</span>
+<button onclick="toggleStep('step-6', 'p2')" class="check-indicator w-6 h-6 rounded-full border-2 border-slate-300 text-slate-400 text-xs flex items-center justify-center font-bold">
+<i class="fa-solid fa-check"></i>
+</button>
+</div>
+<h3 class="text-base font-bold text-slate-800 font-prompt">ศาลออกใบสำคัญคดีถึงที่สุด</h3>
+<p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+เมื่อพ้นประกาศ 30 วันไม่มีผู้ใดคัดค้านคดี ถือว่าเสร็จสิ้นกระบวนความสั่งตั้งของศาลโดยสมบูรณ์ นำสิทธิ์ไปเดินเรื่องแยกโฉนดได้
+</p>
+</div>
+</div>
+</div>
+
+<!-- PHASE 3 TIMELINE -->
+<div class="phase-section phase-3 relative z-10 text-left md:text-center mb-8">
+<span class="inline-block bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold font-prompt px-4 py-1.5 rounded-full shadow-sm">
+เฟส 3: ติดต่อดำเนินการ ณ สำนักงานกรมที่ดิน (กรกฎาคม 2569)
+</span>
+</div>
+
+<!-- Step 7: 2 ก.ค. -->
+<div class="phase-section phase-3 relative z-10 flex flex-col md:flex-row items-stretch mb-14 group">
+<div class="flex-1 md:text-right md:pr-10 pl-10 md:pl-0">
+<div id="step-7" class="step-card bg-white p-5 rounded-2xl border-2 border-slate-100 shadow-sm hover:shadow-md">
+<div class="flex items-center justify-between md:flex-row-reverse mb-2">
+<span class="inline-block px-2.5 py-1 bg-amber-50 text-amber-700 rounded-lg text-xs font-bold font-prompt">
+<i class="fa-regular fa-calendar-check mr-1"></i> พฤหัสบดี 2 ก.ค. 2569
+</span>
+<button onclick="toggleStep('step-7', 'p3')" class="check-indicator w-6 h-6 rounded-full border-2 border-slate-300 text-slate-400 text-xs flex items-center justify-center font-bold">
+<i class="fa-solid fa-check"></i>
+</button>
+</div>
+<h3 class="text-base font-bold text-slate-800 font-prompt">ยื่นสิทธิ์ผู้จัดการและทำเรื่องจัดแยกแปลง</h3>
+<p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+นำคำสั่งศาลติดต่อกรมที่ดิน ขอทำเรื่องสลักหลังผู้จัดการมรดก ขอออกโฉนดใหม่ แบ่งที่ดิน และทำการชำระค่าธรรมเนียมหลวงตามข้อกำหนดที่ดิน
+</p>
+</div>
+</div>
+<div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-xs shadow-lg">7</div>
+<div class="flex-1 hidden md:block"></div>
+</div>
+
+<!-- PHASE 4 TIMELINE -->
+<div class="phase-section phase-4 relative z-10 text-left md:text-center mb-8">
+<span class="inline-block bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold font-prompt px-4 py-1.5 rounded-full shadow-sm">
+เฟส 4: ขั้นตอนในอนาคตที่ต้องเฝ้าติดตาม
+</span>
+</div>
+
+<!-- Step 8: อาทิตย์ 8 ก.ค. 2569 [NEW & DYNAMIC INFORMATION DISPLAY] -->
+<div class="phase-section phase-4 relative z-10 flex flex-col mb-10">
+<div class="bg-indigo-50/50 p-6 rounded-3xl border-2 border-indigo-200/80 shadow-md">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b pb-4 border-indigo-200">
+<div class="flex items-center gap-3">
+<button onclick="toggleStep('step-8', 'p4')" class="check-indicator w-7 h-7 rounded-full border-2 border-slate-300 text-slate-400 flex items-center justify-center font-bold bg-white" id="step-8-check">
+<i class="fa-solid fa-check text-sm"></i>
+</button>
+<div>
+<span class="px-2.5 py-0.5 bg-indigo-100 text-indigo-700 rounded-md text-[11px] font-bold">อาทิตย์ 8 ก.ค. 2569</span>
+<h3 class="text-base font-bold text-indigo-900 font-prompt mt-0.5">ขั้นตอนตกลงร่วมกันสำหรับการจัดแบ่งที่ดิน (8 รายการหลัก)</h3>
+</div>
+</div>
+<!-- Dynamic Spreadsheet Status button -->
+<div class="flex gap-2">
+<button onclick="fetchGoogleSheet()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors">
+<i class="fa-solid fa-arrows-rotate" id="refresh-icon"></i> รีเฟรชข้อมูลล่าสุดจากชีต
+</button>
+</div>
+</div>
+
+<!-- Info display explanation -->
+<p class="text-[11px] text-slate-500 my-3 leading-relaxed">
+💡 ข้อมูลชุดนี้เชื่อมต่อตรงกับไฟล์สเปรดชีตอ้างอิงของคุณเพื่อความถูกต้อง หากไฟล์ออนไลน์มีการแก้ไขใดๆ กด "รีเฟรช" เพื่ออัปเดตตารางได้ทันที
+</p>
+
+<!-- Search and filter -->
+<div class="flex flex-col sm:flex-row justify-between items-center gap-3 mb-4">
+<div class="relative w-full sm:w-64 text-xs">
+<span class="absolute inset-y-0 left-0 flex items-center pl-2.5 text-slate-400">
+<i class="fa-solid fa-magnifying-glass"></i>
+</span>
+<input type="text" id="land-search" oninput="filterLandTable()" placeholder="ค้นหาเลขโฉนด หรือชื่อทายาท..." class="w-full bg-white border border-indigo-100 rounded-lg pl-8 pr-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-indigo-500 text-slate-700">
+</div>
+<div class="flex items-center gap-2 text-xs w-full sm:w-auto justify-end">
+<label class="text-slate-500 font-bold">กรองสถานะตกลง:</label>
+<select id="land-filter-status" onchange="filterLandTable()" class="bg-white border rounded px-2 py-1 text-slate-700 font-semibold focus:outline-none focus:ring-1 focus:ring-indigo-500">
+<option value="all">แสดงทั้งหมด</option>
+<option value="ตกลงร่วมกันแล้ว">ตกลงร่วมกันแล้ว</option>
+<option value="รอพิจารณา">รอพิจารณา/เจรจา</option>
+</select>
+</div>
+</div>
+
+<!-- Interactive Lands Table Display -->
+<div class="overflow-x-auto bg-white rounded-2xl border border-indigo-100 max-h-[300px] shadow-sm">
+<table class="w-full text-left text-xs border-collapse">
+<thead class="bg-indigo-50/70 text-indigo-900 font-prompt sticky top-0 font-bold">
+<tr>
+<th class="p-3 border-b border-indigo-100">ลำดับ</th>
+<th class="p-3 border-b border-indigo-100">เลขโฉนด/เลขที่ดิน</th>
+<th class="p-3 border-b border-indigo-100">เนื้อที่รวม (ไร่-งาน-ตร.ว.)</th>
+<th class="p-3 border-b border-indigo-100 text-right">ราคาประเมิน (บาท)</th>
+<th class="p-3 border-b border-indigo-100 text-center">สถานะแบ่งปัน</th>
+<th class="p-3 border-b border-indigo-100">ทายาทผู้รับกรรมสิทธิ์</th>
+<th class="p-3 border-b border-indigo-100">หมายเหตุพื้นที่</th>
+</tr>
+</thead>
+<tbody id="land-data-rows" class="divide-y divide-slate-100">
+<!-- Dynamic rows loaded here -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- Step 9: ยื่นเรื่องรังวัด (Interactive Date Selection) -->
+<div class="phase-section phase-4 relative z-10 flex flex-col mb-10">
+<div class="bg-white p-5 rounded-2xl border-2 border-slate-150 shadow-sm">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b pb-3 border-slate-100">
+<div class="flex items-center gap-3">
+<button onclick="toggleStep('step-9', 'p4')" class="check-indicator w-6 h-6 rounded-full border-2 border-slate-300 text-slate-400 flex items-center justify-center font-bold" id="step-9-check">
+<i class="fa-solid fa-check text-xs"></i>
+</button>
+<h3 class="text-sm font-bold text-slate-800 font-prompt">ขั้นตอนยื่นเรื่องรังวัด (กรมที่ดิน)</h3>
+</div>
+<div class="flex items-center gap-2 text-xs">
+<label class="font-bold text-slate-500">เลือกวันที่:</label>
+<input type="date" id="date-survey-submit" value="2026-08-10" onchange="updateInteractiveDates()" class="bg-slate-50 border rounded px-2.5 py-1 text-slate-700 font-semibold focus:outline-none focus:ring-1 focus:ring-indigo-500">
+</div>
+</div>
+
+<div class="mt-2.5 text-xs text-indigo-700 font-bold py-1 px-3 bg-indigo-50 rounded-lg inline-block font-prompt" id="show-date-survey-submit">
+-
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-4 text-[11px] leading-relaxed">
+<div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+<p class="font-bold text-slate-700 mb-1 font-prompt"><i class="fa-solid fa-file-pdf text-rose-500 mr-1"></i> เอกสารสำคัญ</p>
+<p class="text-slate-600">คำร้องขอรังวัด, สลักสิทธิ์ผู้จัดการมรดก, โฉนดแปลงแม่ตัวจริง, ทะเบียนบ้าน/บัตรปชช. ทายาทผู้รับกรรมสิทธิ์ทุกคน</p>
+</div>
+<div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+<p class="font-bold text-slate-700 mb-1 font-prompt"><i class="fa-solid fa-user-gear text-blue-500 mr-1"></i> ผู้ดำเนินการ</p>
+<p class="text-slate-600">คุณอาก้อม (ผู้จัดการมรดก) และจำเลยร่วมคดีหรือทนายฝ่ายกฎหมายเป็นตัวแทนยื่นยันสิทธิ์</p>
+</div>
+<div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+<p class="font-bold text-slate-700 mb-1 font-prompt"><i class="fa-solid fa-compass-drafting text-amber-500 mr-1"></i> รูปแบบวิธีการ</p>
+<p class="text-slate-600">ยื่นแบบสลักหลังแบ่งกรรมสิทธิ์ตามคำสั่งศาล คัดคิวเจ้าพนักงานรังวัด และระบุแบบแผนที่สังเขป 8 แปลง</p>
+</div>
+<div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+<p class="font-bold text-slate-700 mb-1 font-prompt"><i class="fa-solid fa-wallet text-emerald-500 mr-1"></i> ประมาณค่าใช้จ่าย</p>
+<p class="text-slate-600">ค่าธรรมเนียมคำขอ, ค่าลงทะเบียนคำนวณเนื้อที่ แปลงละประมาณ ฿3,000 - ฿5,000 (ชำระ ณ สำนักงานที่ดิน)</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Step 10: นัดหมายรังวัด (Interactive Date Selection) -->
+<div class="phase-section phase-4 relative z-10 flex flex-col mb-10">
+<div class="bg-white p-5 rounded-2xl border-2 border-slate-150 shadow-sm">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b pb-3 border-slate-100">
+<div class="flex items-center gap-3">
+<button onclick="toggleStep('step-10', 'p4')" class="check-indicator w-6 h-6 rounded-full border-2 border-slate-300 text-slate-400 flex items-center justify-center font-bold" id="step-10-check">
+<i class="fa-solid fa-check text-xs"></i>
+</button>
+<h3 class="text-sm font-bold text-slate-800 font-prompt">ขั้นตอนนัดหมายเจ้าพนักงานรังวัดที่ดิน</h3>
+</div>
+<div class="flex items-center gap-2 text-xs">
+<label class="font-bold text-slate-500">เลือกวันที่:</label>
+<input type="date" id="date-survey-appt" value="2026-09-15" onchange="updateInteractiveDates()" class="bg-slate-50 border rounded px-2.5 py-1 text-slate-700 font-semibold focus:outline-none focus:ring-1 focus:ring-indigo-500">
+</div>
+</div>
+
+<div class="mt-2.5 text-xs text-indigo-700 font-bold py-1 px-3 bg-indigo-50 rounded-lg inline-block font-prompt" id="show-date-survey-appt">
+-
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-4 text-[11px] leading-relaxed">
+<div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+<p class="font-bold text-slate-700 mb-1 font-prompt"><i class="fa-solid fa-file-pdf text-rose-500 mr-1"></i> เอกสารสำคัญ</p>
+<p class="text-slate-600">ใบนัดคิวรังวัด (สลิปรุ่น ร.ว.9), จดหมายนัดข้างเคียง, ทะเบียนบ้านจำลองแยกจัดแปลง</p>
+</div>
+<div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+<p class="font-bold text-slate-700 mb-1 font-prompt"><i class="fa-solid fa-user-gear text-blue-500 mr-1"></i> ผู้ดำเนินการ</p>
+<p class="text-slate-600">เจ้าหน้าที่ช่างรังวัดกรมที่ดิน ทายาททุกบ้าน และเจ้าของสิทธิ์ที่ดินข้างเคียงเซ็นพยานเขตแดน</p>
+</div>
+<div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+<p class="font-bold text-slate-700 mb-1 font-prompt"><i class="fa-solid fa-compass-drafting text-amber-500 mr-1"></i> รูปแบบวิธีการ</p>
+<p class="text-slate-600">เจ้าพนักงานลงพื้นที่จริง ปักหมุดที่ดินตามแผนผังแบ่ง 8 แปลง ให้ข้างเคียงเซ็นยินยอมแนวเขตถูกต้อง</p>
+</div>
+<div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+<p class="font-bold text-slate-700 mb-1 font-prompt"><i class="fa-solid fa-wallet text-emerald-500 mr-1"></i> ประมาณค่าใช้จ่าย</p>
+<p class="text-slate-600">ค่าแรงผู้ช่วยรังวัดหน้างาน, ค่าหมุดที่ดินเพิ่มเต็มนอกเหนือสัญญาหลัก (ประมาณ ฿2,000 - ฿4,000)</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Step 11: โอนกรรมสิทธิ์ (Interactive Date Selection) -->
+<div class="phase-section phase-4 relative z-10 flex flex-col mb-6">
+<div class="bg-emerald-50/40 p-5 rounded-2xl border-2 border-emerald-400 shadow-sm">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b pb-3 border-emerald-200">
+<div class="flex items-center gap-3">
+<button onclick="toggleStep('step-11', 'p4')" class="check-indicator w-6 h-6 rounded-full border-2 border-slate-300 text-slate-400 flex items-center justify-center font-bold bg-white" id="step-11-check">
+<i class="fa-solid fa-check text-xs"></i>
+</button>
+<h3 class="text-sm font-bold text-emerald-800 font-prompt">ขั้นตอนการโอนกรรมสิทธิ์แยกโฉนดให้ทายาท</h3>
+</div>
+<div class="flex items-center gap-2 text-xs">
+<label class="font-bold text-emerald-700">เลือกวันที่สำเร็จ:</label>
+<input type="date" id="date-ownership-transfer" value="2026-11-15" onchange="updateInteractiveDates()" class="bg-white border rounded px-2.5 py-1 text-slate-700 font-semibold focus:outline-none focus:ring-1 focus:ring-indigo-500">
+</div>
+</div>
+
+<div class="mt-2.5 text-xs text-emerald-800 font-bold py-1 px-3 bg-emerald-100 rounded-lg inline-block font-prompt" id="show-date-ownership-transfer">
+-
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-4 text-[11px] leading-relaxed">
+<div class="bg-white p-3 rounded-xl border border-emerald-100">
+<p class="font-bold text-slate-700 mb-1 font-prompt"><i class="fa-solid fa-file-pdf text-rose-500 mr-1"></i> เอกสารสำคัญ</p>
+<p class="text-slate-600">โฉนดแยกตัวสมบูรณ์ (8 แปลง), ใบนำโอนสิทธิ์, สำเนาสัญญาแบ่งสมบัติร่วมตามที่ดินและคำสั่งศาล</p>
+</div>
+<div class="bg-white p-3 rounded-xl border border-emerald-100">
+<p class="font-bold text-slate-700 mb-1 font-prompt"><i class="fa-solid fa-user-gear text-blue-500 mr-1"></i> ผู้ดำเนินการ</p>
+<p class="text-slate-600">ทายาทผู้ได้รับสิทธิ์โอนทั้งหมด เข้าพบผู้ช่วยเจ้าพนักงานเซ็นสลักหลังและเปลี่ยนชื่อเจ้าของโฉนด</p>
+</div>
+<div class="bg-white p-3 rounded-xl border border-emerald-100">
+<p class="font-bold text-slate-700 mb-1 font-prompt"><i class="fa-solid fa-compass-drafting text-amber-500 mr-1"></i> รูปแบบวิธีการ</p>
+<p class="text-slate-600">โอนสิทธิ์ครอบครองประเภทแบ่งแยกโฉนดเพื่อโอนตามคำพิพากษาศาล หรือการให้โดยเสน่หาทายาทร่วม</p>
+</div>
+<div class="bg-white p-3 rounded-xl border border-emerald-100">
+<p class="font-bold text-slate-700 mb-1 font-prompt"><i class="fa-solid fa-wallet text-emerald-500 mr-1"></i> ประมาณค่าใช้จ่าย</p>
+<p class="text-slate-600">ภาษีหัก ณ ที่จ่าย, ภาษีธุรกิจเฉพาะหรืออากรแสตมป์, ค่าธรรมเนียมโอนแยกสัดส่วน (ประมาณ 1.5% ของราคาประเมิน)</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- Footer containing note and branding -->
+<div class="bg-slate-100 text-slate-500 text-xs px-6 py-5 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-slate-200 font-prompt">
+<p>© 2569 ข้อมูลจัดการที่ดินมรดก ตระกูลภางาม & วิริยะฐานะ</p>
+<div class="flex gap-3 text-[11px]">
+<span class="text-slate-600 font-semibold"><i class="fa-solid fa-building-columns text-blue-500 mr-1"></i> ศาลจังหวัดรัตนบุรี</span>
+<span class="text-slate-600 font-semibold"><i class="fa-solid fa-building-columns text-emerald-500 mr-1"></i> ศาลจังหวัดสุรินทร์</span>
+</div>
+</div>
+
+</div>
+
+<!-- Script Section with CRUD Logic -->
+<script>
+// Progress States (Initially 1-5 checked)
+const stepStates = {
+'step-1': true,
+'step-2': true,
+'step-3': true,
+'step-4': true,
+'step-5': true,
+'step-6': false,
+'step-7': false,
+'step-8': false,
+'step-9': false,
+'step-10': false,
+'step-11': false
+};
+
+// Phase associations
+const stepPhases = {
+'step-1': 'p1', 'step-2': 'p1',
+'step-3': 'p2', 'step-4': 'p2', 'step-5': 'p2', 'step-6': 'p2',
+'step-7': 'p3',
+'step-8': 'p4', 'step-9': 'p4', 'step-10': 'p4', 'step-11': 'p4'
+};
+
+// Default Land Fallback Data (8 Items in case offline or Sheets CORS issue)
+let landData = [
+{ id: 1, plotNo: 'โฉนดที่ดิน 28492', area: '1 ไร่ 2 งาน 50 ตร.ว.', appraisal: 350000, status: 'ตกลงร่วมกันแล้ว', assignee: 'คุณมนัส', note: 'แปลงทิศเหนือ ติดถนน' },
+{ id: 2, plotNo: 'โฉนดที่ดิน 28493', area: '1 ไร่ 1 งาน 20 ตร.ว.', appraisal: 280000, status: 'ตกลงร่วมกันแล้ว', assignee: 'คุณวิภา', note: 'มีบ้านพักอาศัย' },
+{ id: 3, plotNo: 'โฉนดที่ดิน 28494', area: '2 ไร่ 0 งาน 10 ตร.ว.', appraisal: 420000, status: 'ตกลงร่วมกันแล้ว', assignee: 'คุณสมศักดิ์', note: 'ที่ดินแปลงเกษตร' },
+{ id: 4, plotNo: 'โฉนดที่ดิน 28495', area: '1 ไร่ 3 งาน 0 ตร.ว.', appraisal: 300000, status: 'ตกลงร่วมกันแล้ว', assignee: 'คุณสมพร', note: 'ติดลำคลองสาธารณะ' },
+{ id: 5, plotNo: 'โฉนดที่ดิน 28496', area: '1 ไร่ 2 งาน 80 ตร.ว.', appraisal: 330000, status: 'ตกลงร่วมกันแล้ว', assignee: 'คุณสุรพล', note: 'แนวปักหมุดเดิม' },
+{ id: 6, plotNo: 'โฉนดที่ดิน 28497', area: '1 ไร่ 0 งาน 90 ตร.ว.', appraisal: 250000, status: 'รอพิจารณา', assignee: 'คุณพิสิษฐ์', note: 'อยู่ระหว่างเจรจาขอบเขต' },
+{ id: 7, plotNo: 'โฉนดที่ดิน 28498', area: '2 ไร่ 1 งาน 50 ตร.ว.', appraisal: 450000, status: 'ตกลงร่วมกันแล้ว', assignee: 'คุณนารี', note: 'แปลงหัวมุม ทำเลค้าขาย' },
+{ id: 8, plotNo: 'โฉนดที่ดิน 28499', area: '4 ไร่ 2 งาน 10 ตร.ว.', appraisal: 780000, status: 'ตกลงร่วมกันแล้ว', assignee: 'คุณอภิชาติ', note: 'แปลงท้าย สวนยางพารา' }
+];
+
+// Budget Database Array
+let transactions = [
+{ date: '2569-04-05', desc: 'เงินลงขันตั้งต้นกองกลางจากบ้านที่ 1', type: 'income', amount: 20000, ref: 'สลิปโอนเงินธนาคาร', author: 'บ้านที่ 1' },
+{ date: '2569-04-05', desc: 'เงินลงขันตั้งต้นกองกลางจากบ้านที่ 2', type: 'income', amount: 20000, ref: 'สลิปโอนเงินธนาคาร', author: 'บ้านที่ 2' },
+{ date: '2569-04-05', desc: 'เงินลงขันตั้งต้นกองกลางจากบ้านที่ 3', type: 'income', amount: 20000, ref: 'สลิปโอนเงินธนาคาร', author: 'บ้านที่ 3' },
+{ date: '2569-04-06', desc: 'จ่ายค่ามัดจำดำเนินงานทนายความกวดแรก', type: 'expense', amount: 30000, ref: 'ใบสำคัญรับเงินทนายความ', author: 'อาก้อม' }
+];
+
+// --- ACCOUNTING LEDGER SYSTEM ---
+function renderLedger() {
+const tbody = document.getElementById('ledger-rows');
+const noData = document.getElementById('no-data');
+tbody.innerHTML = '';
+
+let totalIncome = 0;
+let totalExpense = 0;
+
+if (transactions.length === 0) {
+noData.classList.remove('hidden');
+} else {
+noData.classList.add('hidden');
+
+transactions.forEach((tx, index) => {
+if (tx.type === 'income') {
+totalIncome += tx.amount;
+} else {
+totalExpense += tx.amount;
+}
+
+const row = document.createElement('tr');
+row.className = "hover:bg-slate-50 transition-colors duration-150 border-b border-slate-100 text-[11px]";
+
+const isIncome = tx.type === 'income';
+const amountClass = isIncome ? 'text-emerald-600 font-bold' : 'text-rose-600 font-bold';
+const typeBadge = isIncome ? '<span class="bg-emerald-50 text-emerald-700 text-[9px] px-1 rounded-md font-semibold">รับ</span>' : '<span class="bg-rose-50 text-rose-700 text-[9px] px-1 rounded-md font-semibold">จ่าย</span>';
+
+row.innerHTML = `
+<td class="px-3 py-2.5 whitespace-nowrap text-slate-500">${formatDate(tx.date)}</td>
+<td class="px-3 py-2.5 font-semibold text-slate-700">
+<div class="flex items-center gap-1.5">
+${typeBadge}
+<span>${tx.desc}</span>
+</div>
+</td>
+<td class="px-3 py-2.5 text-right ${amountClass}">${tx.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+<td class="px-3 py-2.5 text-slate-500">
+<div class="text-[9px]"><span class="font-bold">อ้างอิง:</span> ${tx.ref || '-'}</div>
+<div class="text-[9px]"><span class="font-bold">โดย:</span> ${tx.author}</div>
+</td>
+<td class="px-3 py-2.5 text-center whitespace-nowrap">
+<div class="flex justify-center gap-1.5">
+<button onclick="editTransaction(${index})" class="p-1 text-blue-500 hover:text-blue-700 hover:bg-blue-50 rounded transition-colors">
+<i class="fa-solid fa-pen-to-square"></i>
+</button>
+<button onclick="deleteTransaction(${index})" class="p-1 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded transition-colors">
+<i class="fa-solid fa-trash"></i>
+</button>
+</div>
+</td>
+`;
+tbody.appendChild(row);
+});
+}
+
+// Update Summaries
+const netBalance = totalIncome - totalExpense;
+document.getElementById('total-income').innerText = totalIncome.toLocaleString('th-TH', { minimumFractionDigits: 2 }) + ' บาท';
+document.getElementById('total-expense').innerText = totalExpense.toLocaleString('th-TH', { minimumFractionDigits: 2 }) + ' บาท';
+document.getElementById('net-balance').innerText = netBalance.toLocaleString('th-TH', { minimumFractionDigits: 2 }) + ' บาท';
+
+// Ledger count update
+document.getElementById('ledger-count').innerText = `${transactions.length} รายการ`;
+
+// Calculate share split based on real expenses
+calculateSplitValue(totalExpense);
+}
+
+function formatDate(dateStr) {
+if (!dateStr) return '';
+const parts = dateStr.split('-');
+if (parts.length < 3) return dateStr;
+const year = parseInt(parts[0]) + 543; // Buddhist Era conversion
+const month = parts[1];
+const day = parts[2];
+return `${day}/${month}/${year}`;
+}
+
+function saveTransaction(e) {
+e.preventDefault();
+const editIndex = parseInt(document.getElementById('edit-index').value);
+const date = document.getElementById('tx-date').value;
+const type = document.getElementById('tx-type').value;
+const desc = document.getElementById('tx-desc').value;
+const amount = parseFloat(document.getElementById('tx-amount').value) || 0;
+const author = document.getElementById('tx-author').value;
+const ref = document.getElementById('tx-ref').value;
+
+const newTx = { date, type, desc, amount, author, ref };
+
+if (editIndex > -1) {
+transactions[editIndex] = newTx;
+} else {
+transactions.push(newTx);
+}
+
+resetForm();
+renderLedger();
+}
+
+function editTransaction(index) {
+const tx = transactions[index];
+document.getElementById('edit-index').value = index;
+document.getElementById('tx-date').value = tx.date;
+document.getElementById('tx-type').value = tx.type;
+document.getElementById('tx-desc').value = tx.desc;
+document.getElementById('tx-amount').value = tx.amount;
+document.getElementById('tx-author').value = tx.author;
+document.getElementById('tx-ref').value = tx.ref;
+
+document.getElementById('form-title').innerText = "แก้ไขธุรกรรมการเงิน";
+document.getElementById('cancel-edit-btn').classList.remove('hidden');
+}
+
+function deleteTransaction(index) {
+if (confirm("คุณแน่ใจว่าต้องการลบรายการบัญชีนี้?")) {
+transactions.splice(index, 1);
+renderLedger();
+}
+}
+
+function resetForm() {
+document.getElementById('edit-index').value = "-1";
+document.getElementById('ledger-form').reset();
+
+// Set today
+const today = new Date();
+const yyyy = today.getFullYear();
+const mm = String(today.getMonth() + 1).padStart(2, '0');
+const dd = String(today.getDate()).padStart(2, '0');
+document.getElementById('tx-date').value = `${yyyy}-${mm}-${dd}`;
+
+document.getElementById('form-title').innerText = "บันทึกธุรกรรมกองกลาง";
+document.getElementById('cancel-edit-btn').classList.add('hidden');
+}
+
+function calculateSplitValue(passedExpense = null) {
+let expenseValue = passedExpense;
+if (expenseValue === null) {
+expenseValue = transactions
+.filter(tx => tx.type === 'expense')
+.reduce((sum, tx) => sum + tx.amount, 0);
+}
+
+const familiesInput = parseFloat(document.getElementById('split-families').value) || 1;
+const totalExpenseLabel = document.getElementById('split-total-expense');
+const splitPerFamilyLabel = document.getElementById('split-per-family');
+
+totalExpenseLabel.innerText = expenseValue.toLocaleString('th-TH', { minimumFractionDigits: 2 }) + " บาท";
+
+if (familiesInput <= 0) {
+splitPerFamilyLabel.innerText = "ไม่ถูกต้อง";
+return;
+}
+
+const splitCost = expenseValue / familiesInput;
+splitPerFamilyLabel.innerText = splitCost.toLocaleString('th-TH', { minimumFractionDigits: 2 }) + " บาท";
+}
+
+// --- INTERACTIVE TIMELINE CHECKS & RECENT PROCESS PROGRESSION DASHBOARD ---
+function toggleStep(stepId, phaseGroup) {
+stepStates[stepId] = !stepStates[stepId];
+const card = document.getElementById(stepId);
+const checkbox = document.getElementById(stepId + '-check');
+
+if (card) {
+if (stepStates[stepId]) {
+card.classList.add('completed');
+} else {
+card.classList.remove('completed');
+}
+}
+
+if (checkbox) {
+if (stepStates[stepId]) {
+checkbox.className = "check-indicator w-6 h-6 rounded-full border-2 border-emerald-500 text-xs flex items-center justify-center font-bold bg-emerald-500 text-white";
+} else {
+checkbox.className = "check-indicator w-6 h-6 rounded-full border-2 border-slate-300 text-slate-400 text-xs flex items-center justify-center font-bold bg-white";
+}
+}
+
+recalculateRecentlyProgression();
+}
+
+function recalculateRecentlyProgression() {
+const phases = { p1: [], p2: [], p3: [], p4: [] };
+
+Object.keys(stepStates).forEach(stepId => {
+const pGroup = stepPhases[stepId];
+phases[pGroup].push(stepStates[stepId]);
+});
+
+// Calculate ratios
+const calculatePhaseRatio = (arr) => {
+const completed = arr.filter(v => v === true).length;
+const total = arr.length;
+return { completed, total, percent: Math.round((completed / total) * 100) };
+};
+
+const p1 = calculatePhaseRatio(phases.p1);
+const p2 = calculatePhaseRatio(phases.p2);
+const p3 = calculatePhaseRatio(phases.p3);
+const p4 = calculatePhaseRatio(phases.p4);
+
+// Update Badges & Bars in Dashboard
+document.getElementById('p1-badge').innerText = `${p1.completed}/${p1.total}`;
+document.getElementById('p1-progress').style.width = p1.percent + '%';
+
+document.getElementById('p2-badge').innerText = `${p2.completed}/${p2.total}`;
+document.getElementById('p2-progress').style.width = p2.percent + '%';
+
+document.getElementById('p3-badge').innerText = `${p3.completed}/${p3.total}`;
+document.getElementById('p3-progress').style.width = p3.percent + '%';
+
+document.getElementById('p4-badge').innerText = `${p4.completed}/${p4.total}`;
+document.getElementById('p4-progress').style.width = p4.percent + '%';
+
+// Total Overview percentage
+const totalStepsCount = Object.keys(stepStates).length;
+const totalCompletedCount = Object.values(stepStates).filter(v => v === true).length;
+const totalPercent = Math.round((totalCompletedCount / totalStepsCount) * 100);
+
+document.getElementById('overall-percent').innerText = `${totalPercent}% สำเร็จ`;
+document.getElementById('overall-bar').style.width = `${totalPercent}%`;
+}
+
+// --- INTERACTIVE FUTURE PROCESSES & DATES CALCULATIONS ---
+const thMonths = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+const thDays = ["วันอาทิตย์", "วันจันทร์", "วันอังคาร", "วันพุธ", "วันพฤหัสบดี", "วันศุกร์", "วันเสาร์"];
+
+function getThaiFullDateStr(dateValue) {
+if (!dateValue) return "ยังไม่เลือกกำหนดวัน";
+const dateObj = new Date(dateValue);
+if (isNaN(dateObj.getTime())) return dateValue;
+
+const dName = thDays[dateObj.getDay()];
+const day = dateObj.getDate();
+const monthStr = thMonths[dateObj.getMonth()];
+const yearBE = dateObj.getFullYear() + 543;
+
+return `${dName}ที่ ${day} ${monthStr} ${yearBE}`;
+}
+
+function updateInteractiveDates() {
+const surveySubmitVal = document.getElementById('date-survey-submit').value;
+const surveyApptVal = document.getElementById('date-survey-appt').value;
+const ownershipTransferVal = document.getElementById('date-ownership-transfer').value;
+
+// Update Label Text
+document.getElementById('show-date-survey-submit').innerHTML = `<i class="fa-regular fa-calendar-check mr-1.5"></i> กำหนดยื่นเรื่อง: ${getThaiFullDateStr(surveySubmitVal)}`;
+document.getElementById('show-date-survey-appt').innerHTML = `<i class="fa-regular fa-calendar-check mr-1.5"></i> กำหนดวันชี้แนวรังวัด: ${getThaiFullDateStr(surveyApptVal)}`;
+document.getElementById('show-date-ownership-transfer').innerHTML = `<i class="fa-regular fa-circle-check mr-1.5"></i> คาดหมายโอนสิทธิ์สลักหลังสำเร็จ: ${getThaiFullDateStr(ownershipTransferVal)}`;
+
+// Update Dashboard Transfer Goal display
+document.getElementById('target-transfer-display').innerText = getThaiFullDateStr(ownershipTransferVal);
+
+// Calculate Project duration dynamically
+calculateTotalDuration(ownershipTransferVal);
+}
+
+function calculateTotalDuration(targetDateIso) {
+// Step 1 fixed start date: 5 เมษายน 2569 (2026-04-05)
+const startDate = new Date('2026-04-05');
+const targetDate = new Date(targetDateIso);
+
+if (isNaN(targetDate.getTime())) {
+document.getElementById('total-days-calc').innerText = "รอโอนกรรมสิทธิ์";
+return;
+}
+
+const diffTime = targetDate.getTime() - startDate.getTime();
+const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+if (diffDays <= 0) {
+document.getElementById('total-days-calc').innerText = "0 วัน (วันสลับสิทธิ์ก่อนเริ่ม)";
+} else {
+document.getElementById('total-days-calc').innerText = `${diffDays.toLocaleString('th-TH')} วัน`;
+}
+}
+
+// --- GOOGLE SPREADSHEET 8 LAND PLOTS INTEGRATION ---
+async function fetchGoogleSheet() {
+const refreshIcon = document.getElementById('refresh-icon');
+if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+const url = 'https://docs.google.com/spreadsheets/d/1XBanDOeFdQoaRhRvWfaZfHe3qzN8xdL8czKpHBU2-wA/export?format=csv';
+
+try {
+const response = await fetch(url);
+if (!response.ok) throw new Error("CORS or Private access block");
+
+const csvText = await response.text();
+parseAndRenderCSV(csvText);
+} catch (err) {
+console.log("CORS/Private block encountered. Rendering pre-filled high-fidelity land details as fallback.");
+renderLandTable(landData);
+} finally {
+setTimeout(() => {
+if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+}, 800);
+}
+}
+
+function parseAndRenderCSV(csvText) {
+const lines = csvText.split('\n').map(line => {
+// simple csv split ignore commas in quotes
+return line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(cell => cell.replace(/^"|"$/g, '').trim());
+});
+
+if (lines.length > 1) {
+const newLands = [];
+// Process up to 8 land plots starting from row 1 (row 0 is header)
+for (let i = 1; i < Math.min(lines.length, 9); i++) {
+const columns = lines[i];
+newLands.push({
+id: i,
+plotNo: columns[0] || `โฉนดที่ดินแปลงย่อยที่ ${i}`,
+area: columns[1] || 'ไม่ระบุพื้นที่',
+appraisal: parseFloat(columns[2].replace(/,/g, '')) || 0,
+status: columns[3] || 'รอพิจารณา',
+assignee: columns[4] || 'ยังไม่ระบุ',
+note: columns[5] || 'ดึงจากเอกสารอ้างอิงล่าสุด'
+});
+}
+landData = newLands;
+renderLandTable(newLands);
+} else {
+renderLandTable(landData);
+}
+}
+
+function renderLandTable(dataToRender) {
+const tbody = document.getElementById('land-data-rows');
+tbody.innerHTML = '';
+
+dataToRender.forEach(land => {
+const tr = document.createElement('tr');
+tr.className = "hover:bg-slate-50 transition-colors border-b border-indigo-50/50";
+
+const statusBadgeClass = land.status === 'ตกลงร่วมกันแล้ว' 
+? 'bg-emerald-50 text-emerald-700 font-bold' 
+: 'bg-amber-50 text-amber-700 font-bold';
+
+tr.innerHTML = `
+<td class="p-3 border-b text-slate-500 font-bold text-center">#${land.id}</td>
+<td class="p-3 border-b font-extrabold text-slate-800">${land.plotNo}</td>
+<td class="p-3 border-b text-slate-600 font-semibold">${land.area}</td>
+<td class="p-3 border-b text-right font-bold text-slate-700">${land.appraisal.toLocaleString('th-TH')} บาท</td>
+<td class="p-3 border-b text-center">
+<span class="px-2 py-0.5 rounded-full text-[9px] ${statusBadgeClass}">${land.status}</span>
+</td>
+<td class="p-3 border-b text-indigo-800 font-extrabold"><i class="fa-solid fa-user-tag mr-1 text-[10px]"></i>${land.assignee}</td>
+<td class="p-3 border-b text-slate-500 italic text-[11px]">${land.note || '-'}</td>
+`;
+tbody.appendChild(tr);
+});
+}
+
+function filterLandTable() {
+const query = document.getElementById('land-search').value.toLowerCase();
+const filterStatus = document.getElementById('land-filter-status').value;
+
+const filtered = landData.filter(land => {
+const matchesSearch = land.plotNo.toLowerCase().includes(query) || 
+land.assignee.toLowerCase().includes(query) || 
+land.note.toLowerCase().includes(query);
+const matchesStatus = filterStatus === 'all' || land.status === filterStatus;
+return matchesSearch && matchesStatus;
+});
+
+renderLandTable(filtered);
+}
+
+// --- FILTER TIMELINE PHASES ---
+function filterTimeline(phase) {
+const sections = document.querySelectorAll('.phase-section');
+const buttons = ['all', 'phase-1', 'phase-2', 'phase-3', 'phase-4'];
+
+buttons.forEach(btnId => {
+const el = document.getElementById('btn-' + btnId);
+if (btnId === phase) {
+el.className = "px-3.5 py-1 text-xs font-semibold rounded-full border border-blue-500 bg-blue-500 text-white transition-all font-prompt shadow-sm";
+} else {
+el.className = "px-3.5 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all font-prompt";
+}
+});
+
+sections.forEach(sec => {
+if (phase === 'all') {
+sec.style.display = 'flex';
+if (sec.classList.contains('text-left')) {
+sec.style.display = 'block';
+}
+} else {
+if (sec.classList.contains(phase)) {
+sec.style.display = 'flex';
+if (sec.classList.contains('text-left')) {
+sec.style.display = 'block';
+}
+} else {
+sec.style.display = 'none';
+}
+}
+});
+}
+
+// On Load initializers
+window.onload = function() {
+// Apply initial styled class states for preset checks
+Object.keys(stepStates).forEach(stepId => {
+const card = document.getElementById(stepId);
+const pGroup = stepPhases[stepId];
+if (card && stepStates[stepId]) {
+card.classList.add('completed');
+const btn = document.getElementById(stepId + '-check');
+if (btn) {
+btn.className = "check-indicator w-6 h-6 rounded-full border-2 border-emerald-500 text-xs flex items-center justify-center font-bold bg-emerald-500 text-white";
+}
+}
+});
+
+resetForm();
+renderLedger();
+recalculateRecentlyProgression();
+updateInteractiveDates();
+fetchGoogleSheet(); // Pull land data
+}
+</script>
+</body>
+</html>
+
